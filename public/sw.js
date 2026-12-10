@@ -1,17 +1,22 @@
 "use strict";
 
 // Bump this whenever the app shell changes so installed PWAs fetch current styles.
-const CACHE_NAME = "airshell-static-v16";
+const CACHE_NAME = "airshell-static-v17";
 const STATIC_ASSETS = [
   "/assets/app.css",
   "/assets/app.js",
+  "/assets/mobile-pwa.css?v=1",
+  "/assets/pwa.js?v=1",
   "/assets/home.js?v=native-12",
   "/assets/home-reference.css?v=13",
   "/assets/ios-chat-refinement.css?v=mobile-ergonomics-3",
   "/assets/sidebar-modern.css?v=3",
   "/assets/sidebar-modern.js?v=1",
   "/assets/favicon.svg",
-  "/assets/favicon.png"
+  "/assets/icon-maskable.svg",
+  "/assets/favicon.png",
+  "/assets/offline.html",
+  "/manifest.webmanifest"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,6 +35,7 @@ self.addEventListener("activate", (event) => {
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
+      .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable())
   );
 });
 
@@ -38,22 +44,44 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Never cache navigation, authenticated HTML, APIs, login/logout, or terminal traffic.
-  if (request.mode === "navigate" || url.pathname.startsWith("/api/") ||
+  // Never cache APIs, login/logout, or terminal traffic.
+  if (url.pathname.startsWith("/api/") ||
       url.pathname === "/login" || url.pathname === "/logout" || url.pathname === "/ws") return;
 
-  if (url.pathname.startsWith("/assets/")) {
+  // Navigations are network-only (authenticated HTML), with an offline page
+  // instead of the browser error when the phone has no connection.
+  if (request.mode === "navigate") {
     event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
       try {
-        const response = await fetch(request, { cache: "no-cache" });
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
+        const preload = await event.preloadResponse;
+        if (preload) return preload;
+        return await fetch(request);
       } catch (error) {
-        const cached = await cache.match(request);
-        if (cached) return cached;
+        const cache = await caches.open(CACHE_NAME);
+        const offline = await cache.match("/assets/offline.html");
+        if (offline) return offline;
         throw error;
       }
+    })());
+    return;
+  }
+
+  if (url.pathname.startsWith("/assets/") || url.pathname === "/manifest.webmanifest") {
+    // Stale-while-revalidate: instant from cache on mobile, refreshed in the
+    // background so the next launch has the current shell.
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      const network = fetch(request, { cache: "no-cache" })
+        .then((response) => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        })
+        .catch((error) => {
+          if (cached) return cached;
+          throw error;
+        });
+      return cached || network;
     })());
   }
 });

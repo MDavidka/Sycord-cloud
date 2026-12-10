@@ -1,4 +1,5 @@
 const express = require("express");
+const compression = require("compression");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -14,13 +15,24 @@ const remoteUpload = require("./lib/remote-upload");
 
 const app = express();
 app.disable("x-powered-by");
+app.use(compression({ threshold: 1024 }));
 app.use(express.urlencoded({ extended: false, limit: "8kb" }));
 app.use(express.json({ limit: "1mb" }));
-app.use("/assets", express.static(path.join(__dirname, "public"), { index: false, maxAge: "1h" }));
+app.use("/assets", express.static(path.join(__dirname, "public"), {
+  index: false,
+  maxAge: "1h",
+  setHeaders(res, _filePath, stat) {
+    // Versioned asset URLs (?v=…) never change, so phones can keep them.
+    if (res.req && res.req.query && res.req.query.v) {
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    }
+    void stat;
+  }
+}));
 
 app.get("/manifest.webmanifest", (_req, res) => {
   res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
   res.sendFile(path.join(__dirname, "public", "manifest.webmanifest"));
 });
 
@@ -323,19 +335,22 @@ const loginPage = (message = "") => {
   }[ch]));
   return [
     '<!doctype html>',
-    '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
-    '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#131313">',
+    '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">',
+    '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">',
     '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">',
     '<link rel="manifest" href="/manifest.webmanifest">',
+    '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-capable" content="yes">',
+    '<link rel="apple-touch-icon" href="/assets/favicon.png">',
     '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
     '<meta name="apple-mobile-web-app-title" content="Airshell">',
-    '<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>',
+    '<link rel="stylesheet" href="/assets/mobile-pwa.css?v=1">',
+    '<script src="/assets/pwa.js?v=1" defer></script>',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-    '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">',
+    '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">',
     '<title>Sign in · Airshell</title>',
     '<style>',
-    '*{box-sizing:border-box}body{font:14px Geist,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;margin:0;padding:20px;background:#131313;color:#f5f5f5}.login{width:min(100%,400px);padding:27px;border:1px solid #2e2e2e;border-radius:14px;background:#1b1b1b}.brand{display:flex;align-items:center;gap:10px;margin-bottom:29px}.brand img{width:34px;height:34px;display:block;background:#fff;border-radius:8px}.brand strong{display:block;font-weight:600;font-size:14px;letter-spacing:-.02em}.brand span{display:block;margin-top:3px;color:#949494;font-size:12px}.login h1{font-size:25px;letter-spacing:-.04em;margin:0 0 8px;font-weight:600}.login p{color:#b4b4b4;line-height:1.55;margin:0 0 22px;font-size:13px}.login .error:empty{display:none}.login .error{margin:0 0 14px;color:#f19b9b;font-size:12px}.login label{display:block;color:#d4d4d4;font-size:13px;margin-bottom:8px}.login input,.login button{font:inherit;width:100%;min-height:44px;padding:11px 13px;border-radius:8px}.login input{margin-bottom:14px;border:1px solid #424244;background:#101010;color:#fff}.login input:focus{outline:2px solid #f5f5f5;outline-offset:2px}.login button{border:1px solid #f3f3f3;background:#f3f3f3;color:#131313;font-weight:600;cursor:pointer}.login button:hover{background:#ddd}.login .note{display:block;margin-top:18px;padding-top:15px;border-top:1px solid #2e2e2e;color:#949494;font-size:12px;line-height:1.55}',
+    '*{box-sizing:border-box}body{font:14px Geist,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;margin:0;padding:20px;background:#131313;color:#f5f5f5}.login{width:min(100%,400px);padding:27px;border:1px solid #2e2e2e;border-radius:14px;background:#1b1b1b}.brand{display:flex;align-items:center;gap:10px;margin-bottom:29px}.brand img{width:34px;height:34px;display:block;background:#fff;border-radius:8px}.brand strong{display:block;font-weight:600;font-size:14px;letter-spacing:-.02em}.brand span{display:block;margin-top:3px;color:#949494;font-size:12px}.login h1{font-size:25px;letter-spacing:-.04em;margin:0 0 8px;font-weight:600}.login p{color:#b4b4b4;line-height:1.55;margin:0 0 22px;font-size:13px}.login .error:empty{display:none}.login .error{margin:0 0 14px;color:#f19b9b;font-size:12px}.login label{display:block;color:#d4d4d4;font-size:13px;margin-bottom:8px}.login input,.login button{font:inherit;width:100%;min-height:44px;padding:11px 13px;border-radius:8px}.login input{margin-bottom:14px;border:1px solid #424244;background:#101010;color:#fff}.login input:focus{outline:2px solid #f5f5f5;outline-offset:2px}.login button{border:1px solid #f3f3f3;background:#f3f3f3;color:#131313;font-weight:600;cursor:pointer}.login button:hover{background:#ddd}.login .note{display:block;margin-top:18px;padding-top:15px;border-top:1px solid #2e2e2e;color:#949494;font-size:12px;line-height:1.55}',
     '</style></head><body><main class="login">',
     '<div class="brand"><img src="/assets/favicon.svg" alt=""><div><strong>Airshell</strong><span>Private terminal workspace</span></div></div>',
     '<h1>Sign in</h1><p>Access your terminal and runtime overview.</p><p class="error">' + escapedMessage + '</p>',
