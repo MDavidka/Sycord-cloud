@@ -894,3 +894,350 @@ html body .top-actions .button-quiet { color: var(--nova-red) !important; backgr
   }
   html body .home-empty-shortcut { min-height: 92px !important; align-items: flex-start !important; }
 }
+
+/* ===== Nova remake, every component (v3) =====
+   Selectors mirror the older layered stylesheets (sidebar-modern,
+   ios-chat-refinement, home-reference, files-browser, vm-settings) with
+   higher specificity, so inputs, sidebar and every other component
+   actually take the Nova geometry instead of the previous theme. */
+
+/* --- Base components everywhere --- */
+html body button,
+html body input,
+html body textarea,
+html body select {
+  font-family: Geist, ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+html body textarea,
+html body select {
+  border: 0 !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  box-shadow: none !important; outline: none !important;
+  -webkit-appearance: none !important; appearance: none !important;
+  font-size: 16px !important;
+}
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+html body select { min-height: 52px !important; padding: 0 16px !important; }
+html body textarea { padding: 14px 16px !important; line-height: 1.45 !important; }
+html body input::placeholder,
+html body textarea::placeholder { color: var(--nova-tertiary) !important; opacity: 1 !important; }
+html body input:focus,
+html body textarea:focus,
+html body select:focus {
+  box-shadow: inset 0 0 0 1.5px var(--nova-border-strong) !important;
+}
+html body select option { background: var(--nova-elevated) !important; color: var(--nova-text) !important; }
+html body input[type="checkbox"],
+html body input[type="radio"],
+html body input[type="range"] { accent-color: var(--nova-green) !important; }
+html body button { border-radius: 999px; }
+html body :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--nova-green) !important; outline-offset: 2px !important;
+}
+html body a { color: var(--nova-text); }
+html body code,
+html body pre {
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  border: 0 !important; border-radius: 12px !important;
+}
+html body hr { border: 0 !important; border-top: 1px solid var(--nova-border) !important; }
+html body ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+html body * { scrollbar-width: none !important; }
+html body .pill,
+html body .badge {
+  background: var(--nova-mint-bg) !important; color: var(--nova-mint-text) !important;
+  border: 0 !important; border-radius: 999px !important; font-weight: 600 !important;
+}
+html body .status-dot { background: var(--nova-green-bright) !important; }
+
+/* Search inputs are pills; composer/terminal text fields stay transparent */
+html body input[type="search"],
+html body .home-sidebar-search,
+html body .mobile-home-search-wrap input,
+html body .files-path-row input {
+  height: 40px !important; min-height: 40px !important;
+  border-radius: 999px !important; padding: 0 16px !important;
+  background: var(--nova-surface) !important;
+}
+html body .home-composer textarea,
+html body .home-composer input,
+html body .terminal-command-composer input {
+  background: transparent !important; border-radius: 0 !important;
+  box-shadow: none !important; min-height: 0 !important;
+}
+html body .home-composer textarea { padding: 4px 4px 0 !important; }
+html body .login-input {
+  min-height: 52px !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important; padding: 0 16px !important;
+}
+
+/* --- Sidebar / drawer, all of it --- */
+html body.airshell-home .home-sidebar {
+  --drawer-bg: var(--nova-bg);
+  --drawer-raised: var(--nova-surface);
+  --drawer-selected: var(--nova-surface);
+  --drawer-hover: var(--nova-surface);
+  --drawer-text: var(--nova-text);
+  --drawer-secondary: var(--nova-secondary);
+  --drawer-dim: var(--nova-tertiary);
+  --drawer-border: var(--nova-border);
+  width: min(84vw, 340px) !important; max-width: min(84vw, 340px) !important;
+  background: var(--nova-bg) !important; background-image: none !important;
+  color: var(--nova-text) !important;
+  border: 1px solid var(--nova-border) !important; border-radius: 24px !important;
+  box-shadow: none !important;
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif !important;
+}
+html body.airshell-home.airshell-light-theme .home-sidebar {
+  --drawer-bg: #ffffff; --drawer-raised: #f7f7f7; --drawer-selected: #f7f7f7;
+  --drawer-hover: #f7f7f7; --drawer-text: #111111; --drawer-secondary: #6f6f6f;
+  --drawer-dim: #a3a3a3; --drawer-border: #ececec;
+  background: #ffffff !important;
+}
+html body.airshell-home .home-sidebar-head { padding: 0 16px 0 20px !important; min-height: 52px !important; }
+html body.airshell-home .home-sidebar-brand { color: var(--nova-text) !important; gap: 10px !important; }
+html body.airshell-home .home-sidebar-brand img {
+  width: 36px !important; height: 36px !important; flex: 0 0 36px !important;
+  border-radius: 28% !important; background: var(--nova-surface) !important; padding: 6px !important;
+}
+html body.airshell-home .home-sidebar-brand span {
+  color: var(--nova-text) !important; font-size: 16px !important;
+  font-weight: 600 !important; letter-spacing: -0.02em !important;
+}
+html body.airshell-home .sidebar-header-actions { gap: 8px !important; }
+html body.airshell-home .sidebar-header-action,
+html body.airshell-home .sidebar-section-add {
+  width: 40px !important; height: 40px !important; flex: 0 0 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .sidebar-header-action:hover,
+html body.airshell-home .sidebar-header-action[aria-expanded="true"],
+html body.airshell-home .sidebar-section-add:hover {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+html body.airshell-home .home-sidebar-search-wrap { margin: 12px 20px 4px !important; }
+html body.airshell-home .home-sidebar-search {
+  height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  padding: 0 16px !important; font-size: 16px !important;
+}
+html body.airshell-home .home-sidebar-search::placeholder { color: var(--nova-tertiary) !important; }
+html body.airshell-home .home-sidebar-scroll { padding: 12px 12px 12px !important; }
+html body.airshell-home .home-sidebar .home-nav { gap: 2px !important; }
+html body.airshell-home .home-sidebar .sidebar-item {
+  min-height: 48px !important; padding: 0 12px !important; gap: 12px !important;
+  border: 0 !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+  font-size: 15px !important; font-weight: 500 !important;
+}
+html body.airshell-home .home-sidebar .sidebar-item svg {
+  width: 20px !important; height: 20px !important; flex: 0 0 20px !important;
+  color: var(--nova-secondary) !important;
+}
+html body.airshell-home .home-sidebar .sidebar-item:hover,
+html body.airshell-home .home-sidebar .sidebar-item:focus-visible {
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-sidebar .sidebar-item.active,
+html body.airshell-home .home-sidebar .sidebar-item.active:hover {
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  font-weight: 600 !important;
+}
+html body.airshell-home .home-sidebar .sidebar-item.active svg { color: var(--nova-text) !important; }
+html body.airshell-home .home-sidebar-section,
+html body.airshell-home .home-sidebar-pinned { margin-top: 20px !important; }
+html body.airshell-home .home-sidebar .home-nav-label {
+  margin: 0 12px 8px !important; color: var(--nova-tertiary) !important;
+  font-size: 11px !important; font-weight: 600 !important;
+  letter-spacing: 0.1em !important; text-transform: uppercase !important;
+}
+html body.airshell-home .home-sidebar-section-heading { padding: 0 4px 0 12px !important; min-height: 36px !important; }
+html body.airshell-home .home-sidebar .sidebar-section-title {
+  color: var(--nova-tertiary) !important; font-size: 11px !important; font-weight: 600 !important;
+  letter-spacing: 0.1em !important; text-transform: uppercase !important;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+}
+html body.airshell-home .sidebar-section-title .sidebar-section-chevron { color: var(--nova-tertiary) !important; }
+html body.airshell-home .home-sidebar-servers { gap: 2px !important; }
+html body.airshell-home .home-sidebar .sidebar-server-item {
+  min-height: 52px !important; padding: 6px 8px !important; gap: 12px !important;
+  border: 0 !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-sidebar .sidebar-server-item:hover,
+html body.airshell-home .home-sidebar .sidebar-server-item.current {
+  background: var(--nova-surface) !important;
+}
+html body.airshell-home .home-sidebar .sidebar-server-item .server-icon {
+  width: 36px !important; height: 36px !important; flex: 0 0 36px !important;
+  border-radius: 12px !important; background: var(--nova-surface) !important;
+  color: var(--nova-secondary) !important; padding: 8px !important;
+}
+html body.airshell-home .home-sidebar .sidebar-server-name {
+  color: var(--nova-text) !important; font-size: 15px !important; font-weight: 500 !important;
+}
+html body.airshell-home .home-sidebar .sidebar-server-host,
+html body.airshell-home .home-sidebar .sidebar-server-expiry {
+  color: var(--nova-secondary) !important; font-size: 12px !important;
+}
+html body.airshell-home .sidebar-server-remove {
+  border-radius: 50% !important; background: transparent !important; color: var(--nova-tertiary) !important;
+}
+html body.airshell-home .sidebar-server-remove:hover {
+  background: var(--nova-error-bg) !important; color: var(--nova-red) !important;
+}
+html body.airshell-home .home-sidebar .servers-empty {
+  color: var(--nova-secondary) !important; font-size: 13px !important; padding: 8px 12px !important;
+}
+html body.airshell-home .home-sidebar-account {
+  margin: 0 12px 12px !important; padding: 0 !important; border: 0 !important; background: transparent !important;
+}
+html body.airshell-home .home-sidebar-account-button {
+  min-height: 56px !important; padding: 8px 12px !important; gap: 12px !important;
+  border: 1px solid var(--nova-border) !important; border-radius: 16px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-sidebar-account-button:hover { background: var(--nova-surface) !important; }
+html body.airshell-home .sidebar-account-avatar {
+  width: 36px !important; height: 36px !important; flex: 0 0 36px !important;
+  border-radius: 50% !important; background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .sidebar-account-details strong {
+  color: var(--nova-text) !important; font-size: 15px !important; font-weight: 600 !important;
+}
+html body.airshell-home .sidebar-account-details small {
+  color: var(--nova-secondary) !important; font-size: 13px !important;
+}
+html body.airshell-home .sidebar-account-ellipsis { color: var(--nova-tertiary) !important; }
+html body.airshell-home .server-status-dot.status-online { background: var(--nova-green-bright) !important; }
+html body.airshell-home .server-status-dot.status-offline { background: var(--nova-red) !important; }
+html body.airshell-home .home-backdrop { background: rgba(0, 0, 0, 0.5) !important; }
+
+/* Access-page sidebar */
+html body .shell .sidebar {
+  background: var(--nova-bg) !important; border-color: var(--nova-border) !important;
+}
+html body .shell .brand-mark {
+  border-radius: 28% !important; background: var(--nova-surface) !important;
+}
+html body .shell .nav-label {
+  color: var(--nova-tertiary) !important; font-size: 11px !important; font-weight: 600 !important;
+  letter-spacing: 0.1em !important; text-transform: uppercase !important;
+}
+html body .shell .nav a {
+  min-height: 48px !important; border-radius: 12px !important;
+  color: var(--nova-text) !important; font-size: 15px !important; font-weight: 500 !important;
+}
+html body .shell .nav a.active { background: var(--nova-surface) !important; font-weight: 600 !important; }
+html body .shell .sidebar-status {
+  border: 1px solid var(--nova-border) !important; border-radius: 16px !important; padding: 12px !important;
+}
+html body .shell .sidebar-foot { color: var(--nova-tertiary) !important; font-size: 12px !important; }
+
+/* --- Composer, mirroring ios-chat-refinement specificity --- */
+html body.airshell-home .home-shell .home-main.home-dashboard > .home-composer,
+html body.airshell-home .home-shell .home-main.terminal-main > .home-composer {
+  border: 1px solid var(--nova-composer-border) !important; border-radius: 28px !important;
+  background: var(--nova-bg) !important;
+  box-shadow: 0 18px 44px rgba(33, 163, 92, 0.12) !important;
+}
+html body.airshell-home .home-shell .home-main > .home-composer > #promptInput,
+html body.airshell-home .home-shell .home-main > .home-composer textarea {
+  color: var(--nova-text) !important; font-size: 16px !important;
+}
+html body.airshell-home .home-shell .home-main > .home-composer textarea::placeholder {
+  color: var(--nova-tertiary) !important;
+}
+html body.airshell-home .home-shell .home-main > .home-composer > .composer-add,
+html body.airshell-home .home-shell .home-main > .home-composer > .model-select,
+html body.airshell-home .home-shell .home-main > .home-composer > .mic-button {
+  width: 40px !important; height: 40px !important; min-width: 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-shell .home-main > .home-composer > .composer-send {
+  width: 40px !important; height: 40px !important; min-width: 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-disabled) !important; color: var(--nova-tertiary) !important;
+}
+html body.airshell-home .home-shell .home-main > .home-composer > .composer-send.ready,
+html body.airshell-home .home-shell .home-main.terminal-main > .home-composer > .composer-send {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+
+/* --- Top bar, profile sheet, menus, dialog (mirrored specificity) --- */
+html body.airshell-home .home-shell .home-topbar {
+  background: var(--nova-bg) !important; border: 0 !important; box-shadow: none !important;
+}
+html body.airshell-home .home-shell .home-topbar .home-icon-button,
+html body.airshell-home .home-shell .home-topbar .home-new-chat,
+html body.airshell-home .home-shell .home-topbar .home-profile-button,
+html body.airshell-home .home-shell .home-topbar .terminal-chat-new {
+  width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-topbar .home-profile-menu {
+  border: 1px solid var(--nova-border) !important; border-radius: 28px !important;
+  background: var(--nova-elevated) !important; color: var(--nova-text) !important;
+}
+html body.airshell-home .home-topbar .home-profile-menu .profile-menu-item {
+  min-height: 48px !important; height: auto !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+  font-size: 15px !important; font-weight: 500 !important;
+}
+html body.airshell-home .home-topbar .home-profile-menu .profile-menu-logout { color: var(--nova-red) !important; }
+html body .server-dialog input,
+html body .server-dialog textarea,
+html body .server-dialog select {
+  border: 0 !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .server-dialog input:focus,
+html body .server-dialog textarea:focus,
+html body .server-dialog select:focus {
+  box-shadow: inset 0 0 0 1.5px var(--nova-border-strong) !important; outline: none !important;
+}
+
+/* --- Terminal / files / VM settings components --- */
+html body.airshell-terminal .server-workspace-tabs {
+  border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; padding: 4px !important; gap: 4px !important;
+}
+html body.airshell-terminal .server-workspace-tab {
+  min-height: 36px !important; border-radius: 999px !important;
+  background: transparent !important; color: var(--nova-secondary) !important;
+  font-size: 13px !important; font-weight: 500 !important;
+}
+html body.airshell-terminal .server-workspace-tab.active {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+  font-weight: 600 !important;
+}
+html body.airshell-terminal .server-files-panel,
+html body.airshell-terminal .vm-settings-panel {
+  border: 1px solid var(--nova-border) !important; border-radius: 20px !important;
+  background: var(--nova-bg) !important; color: var(--nova-text) !important;
+}
+html body.airshell-terminal .terminal-main > .terminal-keypad button {
+  min-height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .vm-settings-panel .vm-refresh-select,
+html body .vm-dialog input {
+  border: 0 !important; border-radius: 16px !important; min-height: 52px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  padding: 0 16px !important;
+}
+html body .xterm-viewport { background: #0b0b0b !important; }
+
+/* Phone: drawer meets the screen edge */
+@media (max-width: 600px) {
+  html body.airshell-home .home-sidebar {
+    top: 0 !important; bottom: 0 !important; left: 0 !important;
+    width: min(84vw, 340px) !important; max-width: min(84vw, 340px) !important;
+    border: 0 !important; border-right: 1px solid var(--nova-border) !important;
+    border-radius: 0 24px 24px 0 !important;
+  }
+}
