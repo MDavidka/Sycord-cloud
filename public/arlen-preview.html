@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#101010"><title>Arlen components · Airshell</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css">
-<link rel="stylesheet" href="/assets/arlen-theme.css?v=1">
+<link rel="stylesheet" href="/assets/arlen-theme.css?v=2">
 <style>
  body{margin:0;padding:20px 16px 48px}
  .pv-h{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.6px;margin:8px 0 4px}
@@ -21,14 +21,14 @@
  .pv-chip{min-height:32px;padding:0 14px;border-radius:9999px;border:1px solid var(--arlen-border);background:var(--arlen-surface);color:var(--arlen-text);font-size:14px;font-weight:500}
  .pv-chip.on{background:var(--arlen-primary);color:var(--arlen-primary-text);border-color:transparent;font-weight:600}
  .pv-seg{display:flex;gap:4px;padding:4px;border:1px solid var(--arlen-border);border-radius:9999px;background:var(--arlen-muted)}
- .pv-seg button{flex:1;min-height:36px;border:0;border-radius:9999px;background:transparent;color:var(--arlen-secondary);font-size:14px;font-weight:500}
+ .pv-seg button{flex:1 1 0;width:100%;min-height:36px;border:0;border-radius:9999px;background:transparent;color:var(--arlen-secondary);font-size:14px;font-weight:500}
  .pv-seg button.on{background:var(--arlen-primary);color:var(--arlen-primary-text);font-weight:600}
  .pv-bubble{max-width:75%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:24px;margin:8px 0}
  .pv-user{margin-left:auto;background:var(--arlen-primary);color:var(--arlen-primary-text)}
  .pv-ai{background:var(--arlen-muted);color:var(--arlen-text)}
  .pv-progress{height:8px;border-radius:9999px;background:var(--arlen-muted);overflow:hidden}
  .pv-progress i{display:block;height:100%;width:64%;background:var(--arlen-primary);border-radius:9999px}
- .pv-sheet{border:1px solid var(--arlen-border);border-radius:32px 32px 0 0;background:var(--arlen-surface);padding:12px 20px 24px;margin:8px -16px -48px}
+ .pv-sheet{border:1px solid var(--arlen-border);border-radius:32px;background:var(--arlen-surface);padding:12px 20px 24px;margin:8px 0 0}
  .pv-handle{width:36px;height:5px;border-radius:9999px;background:var(--arlen-border-strong);margin:0 auto 16px}
  .pv-term{border:1px solid var(--arlen-border);border-radius:24px;background:#101010;color:#f5f5f5;padding:16px;font-family:ui-monospace,monospace;font-size:13px;line-height:20px}
  .pv-key{min-height:40px;padding:0 16px;border:1px solid var(--arlen-border);border-radius:9999px;background:var(--arlen-surface);color:var(--arlen-text);font-size:13px;font-weight:500}
@@ -54,7 +54,7 @@
 <div class="pv-row"><span class="pv-grow">Auto reconnect</span><button class="pv-switch off" aria-label="Off"><i></i></button></div>
 
 <h2 class="pv-sec">Chips &amp; segmented</h2>
-<div class="pv-row"><button class="pv-chip on">Review</button><button class="pv-chip">Activity</button><button class="pv-chip">Files</button><span class="pill">Pro</span><span class="pill">Online</span></div>
+<div class="pv-row"><button class="pv-chip on">Review</button><button class="pv-chip">Activity</button><button class="pv-chip">Files</button></div><div class="pv-row"><span class="pill">Pro</span><span class="pill">Online</span><span class="pill">v2.1</span></div>
 <div class="pv-seg"><button class="on">Terminal</button><button>Files</button><button>Settings</button></div>
 
 <h2 class="pv-sec">Cards &amp; list</h2>
