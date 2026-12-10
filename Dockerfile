@@ -11,10 +11,13 @@ RUN apt-get update \
  && useradd --create-home --home-dir /home/app --shell /bin/bash app
 
 WORKDIR /app
-COPY package.json ./
-RUN npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY server.js start.sh ./
+COPY lib ./lib
+COPY public ./public
+COPY views ./views
 RUN chmod +x /app/start.sh \
  && chown -R app:app /app /home/app
 
