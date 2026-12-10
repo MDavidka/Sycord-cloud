@@ -345,7 +345,7 @@ const loginPage = (message = "") => {
     '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
     '<meta name="apple-mobile-web-app-title" content="Airshell">',
     '<link rel="stylesheet" href="/assets/mobile-pwa.css?v=1">',
-    '<link rel="stylesheet" href="/assets/nova-theme.css?v=1">',
+    '<link rel="stylesheet" href="/assets/nova-theme.css?v=2">',
     '<script src="/assets/pwa.js?v=1" defer></script>',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">',

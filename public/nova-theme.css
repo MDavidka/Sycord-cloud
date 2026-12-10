@@ -455,3 +455,442 @@ body:has(> .login) {
   .home-sidebar { width: min(84vw, 340px) !important; border-radius: 0 24px 24px 0 !important; }
   .button, .server-dialog-submit, .server-dialog-cancel { min-height: 48px; }
 }
+
+/* ===== Nova remake, every page (v2) =====
+   High-specificity overrides so the Nova geometry actually wins over the
+   older layered styles on dashboard, terminal, access and dialogs —
+   not only on the sign-in screen. */
+html body .home-shell,
+html body .home-main,
+html body .main-area,
+html body .shell {
+  background: var(--nova-bg) !important;
+  color: var(--nova-text) !important;
+}
+
+/* Top bars on every page */
+html body .home-topbar,
+html body .topbar {
+  background: var(--nova-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .home-topbar .home-icon-button,
+html body .home-topbar .home-new-chat,
+html body .home-topbar .home-profile-button,
+html body .home-topbar .terminal-chat-new,
+html body .topbar .mobile-menu {
+  width: 40px !important; height: 40px !important; flex: 0 0 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  box-shadow: none !important;
+}
+html body .home-brand h1,
+html body .terminal-chat-brand,
+html body .mobile-brand {
+  font-size: 15px !important; font-weight: 600 !important;
+  letter-spacing: -0.02em !important; color: var(--nova-text) !important;
+}
+html body .home-title-toggle { color: var(--nova-secondary) !important; background: transparent !important; border: 0 !important; }
+
+/* Dashboard home: greeting, suggestion cards, server workspace */
+html body .home-empty-state h2 {
+  font-size: 22px !important; font-weight: 600 !important;
+  letter-spacing: -0.03em !important; color: var(--nova-text) !important;
+}
+html body .home-empty-description { color: var(--nova-secondary) !important; font-size: 15px !important; }
+html body .home-empty-shortcuts { gap: 12px !important; }
+html body .home-empty-shortcut {
+  border: 0 !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  box-shadow: none !important; padding: 16px !important;
+  font-size: 14px !important; font-weight: 600 !important; text-align: left !important;
+}
+html body .home-empty-shortcut svg { color: var(--nova-text) !important; }
+html body .home-empty-shortcut .home-shortcut-arrow { color: var(--nova-tertiary) !important; }
+
+html body .mobile-home { padding-left: 20px !important; padding-right: 20px !important; }
+html body .mobile-home-search-wrap input {
+  height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  padding: 0 16px !important; font-size: 16px !important;
+}
+html body .mobile-home-add {
+  width: 40px !important; height: 40px !important; flex: 0 0 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+html body .mobile-home-tabs { gap: 8px !important; }
+html body .mobile-home-tabs button {
+  min-height: 36px !important; padding: 0 16px !important;
+  border: 1px solid var(--nova-border-strong) !important; border-radius: 999px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+  font-size: 13px !important; font-weight: 500 !important;
+}
+html body .mobile-home-tabs button[aria-selected="true"] {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+  border-color: transparent !important; font-weight: 600 !important;
+}
+html body .mobile-server {
+  border: 0 !important; border-radius: 18px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  padding: 16px !important; box-shadow: none !important;
+}
+html body .mobile-server-name { font-size: 15px !important; font-weight: 600 !important; color: var(--nova-text) !important; }
+html body .mobile-server-meta,
+html body .mobile-server-expiry,
+html body .mobile-home-empty { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .server-status-dot { background: var(--nova-green-bright) !important; }
+html body .mobile-server-number { color: var(--nova-tertiary) !important; }
+
+/* Account / metric cards */
+html body .account-card {
+  border: 0 !important; border-radius: 18px !important;
+  background: var(--nova-surface) !important; box-shadow: none !important; padding: 16px !important;
+}
+html body .account-value-row strong { font-size: 20px !important; font-weight: 600 !important; color: var(--nova-text) !important; }
+html body .account-growth {
+  background: var(--nova-mint-bg) !important; color: var(--nova-mint-text) !important;
+  border-radius: 999px !important; padding: 3px 8px !important; font-weight: 600 !important;
+}
+html body .account-chart-line { stroke: var(--nova-green) !important; }
+html body .account-chart-area { fill: rgba(33, 163, 92, 0.14) !important; }
+
+/* Floating page tools */
+html body .page-tools {
+  border: 1px solid var(--nova-border) !important; border-radius: 999px !important;
+  background: var(--nova-elevated) !important; box-shadow: none !important; padding: 4px !important;
+}
+html body .page-tool {
+  width: 40px !important; height: 40px !important; border: 0 !important;
+  border-radius: 50% !important; background: transparent !important; color: var(--nova-text) !important;
+}
+html body .page-tools-menu {
+  border: 1px solid var(--nova-border) !important; border-radius: 20px !important;
+  background: var(--nova-elevated) !important; padding: 8px !important;
+}
+html body .page-tools-menu button,
+html body .page-tools-menu a {
+  min-height: 48px !important; border-radius: 12px !important;
+  color: var(--nova-text) !important; font-size: 15px !important; font-weight: 500 !important;
+}
+html body .tool-feedback {
+  border-radius: 999px !important; background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+
+/* Conversation + composer on dashboard and terminal */
+html body .home-conversation { padding-left: 20px !important; padding-right: 20px !important; }
+html body .home-message.user {
+  max-width: 78% !important; padding: 12px 14px !important; border: 0 !important;
+  border-radius: 16px !important; background: var(--nova-surface) !important;
+  color: var(--nova-text) !important; font-size: 15px !important; line-height: 1.47 !important;
+}
+html body .home-message.system,
+html body .home-message-streaming {
+  background: transparent !important; color: var(--nova-text) !important;
+  font-size: 15px !important; line-height: 1.47 !important;
+}
+html body .ai-thinking-orb { background: var(--nova-green) !important; }
+html body .home-composer {
+  border: 1px solid var(--nova-composer-border) !important; border-radius: 28px !important;
+  background: var(--nova-bg) !important;
+  box-shadow: var(--nova-shadow), 0 18px 44px rgba(33, 163, 92, 0.12) !important;
+}
+html body .home-composer textarea,
+html body .home-composer input {
+  color: var(--nova-text) !important; font-size: 16px !important;
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif !important;
+}
+html body .home-composer .composer-send {
+  width: 40px !important; height: 40px !important; flex: 0 0 40px !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-disabled) !important; color: var(--nova-tertiary) !important;
+}
+html body .home-composer .composer-send.ready,
+html body .terminal-command-composer .composer-send {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+html body .home-add-button {
+  width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+
+/* Drawer / sidebar on dashboard, terminal and access */
+html body .home-sidebar,
+html body .sidebar {
+  background: var(--nova-bg) !important; border-color: var(--nova-border) !important;
+  box-shadow: none !important;
+}
+html body .home-sidebar-brand,
+html body .brand-title strong { color: var(--nova-text) !important; font-weight: 600 !important; }
+html body .brand-title span { color: var(--nova-secondary) !important; }
+html body .sidebar-header-action {
+  width: 40px !important; height: 40px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .home-sidebar-search {
+  height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .sidebar-item,
+html body .nav a {
+  min-height: 48px !important; border: 0 !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+  font-size: 15px !important; font-weight: 500 !important;
+}
+html body .sidebar-item.active,
+html body .nav a.active { background: var(--nova-surface) !important; font-weight: 600 !important; }
+html body .sidebar-item svg,
+html body .nav a svg { color: var(--nova-secondary) !important; }
+html body .sidebar-section-title {
+  font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.1em !important;
+  text-transform: uppercase !important; color: var(--nova-tertiary) !important;
+  background: transparent !important; border: 0 !important;
+}
+html body .sidebar-section-add {
+  width: 32px !important; height: 32px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .sidebar-server-item,
+html body .sidebar-server-row {
+  border: 0 !important; border-radius: 12px !important; background: transparent !important;
+  color: var(--nova-text) !important; min-height: 48px !important;
+}
+html body .sidebar-server-name { font-size: 15px !important; font-weight: 500 !important; color: var(--nova-text) !important; }
+html body .sidebar-server-host,
+html body .sidebar-server-expiry,
+html body .servers-empty { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .home-sidebar-account {
+  border: 1px solid var(--nova-border) !important; border-radius: 16px !important;
+  background: transparent !important; margin: 12px !important; padding: 8px !important;
+}
+html body .home-sidebar-account-button {
+  border: 0 !important; background: transparent !important; color: var(--nova-text) !important;
+  min-height: 48px !important; border-radius: 12px !important;
+}
+html body .sidebar-account-details strong { font-size: 15px !important; font-weight: 600 !important; }
+html body .sidebar-account-details small { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .sidebar-status {
+  border: 1px solid var(--nova-border) !important; border-radius: 16px !important; padding: 12px !important;
+}
+
+/* Profile / settings sheet, add + model sheets */
+html body .home-profile-menu,
+html body .home-add-menu,
+html body .home-model-menu {
+  border: 1px solid var(--nova-border) !important; border-radius: 28px !important;
+  background: var(--nova-elevated) !important; color: var(--nova-text) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16) !important;
+}
+html body .profile-sheet-avatar {
+  border-radius: 50% !important; background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .profile-sheet-name { color: var(--nova-text) !important; font-size: 16px !important; font-weight: 600 !important; }
+html body .profile-sheet-email { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .profile-plan {
+  background: var(--nova-mint-bg) !important; color: var(--nova-mint-text) !important;
+  border-radius: 999px !important; padding: 3px 9px !important; font-weight: 600 !important;
+}
+html body .profile-menu-item,
+html body .home-add-menu button,
+html body .home-add-menu a,
+html body .home-model-menu button {
+  min-height: 48px !important; height: auto !important; border: 0 !important;
+  border-radius: 12px !important; background: transparent !important;
+  color: var(--nova-text) !important; font-size: 15px !important; font-weight: 500 !important;
+}
+html body .profile-menu-logout { color: var(--nova-red) !important; }
+html body .profile-theme-options {
+  background: var(--nova-surface) !important; border-radius: 999px !important; padding: 4px !important;
+}
+html body .profile-theme-options button {
+  border: 0 !important; border-radius: 999px !important;
+  background: transparent !important; color: var(--nova-secondary) !important;
+}
+html body .profile-theme-options button[aria-pressed="true"] {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+html body .home-model-menu button[aria-selected="true"] { background: var(--nova-surface) !important; }
+html body .home-model-menu button span { color: var(--nova-green-bright) !important; font-weight: 600 !important; }
+
+/* Add-server dialog */
+html body .server-dialog {
+  border: 1px solid var(--nova-border) !important; border-radius: 28px !important;
+  background: var(--nova-elevated) !important; color: var(--nova-text) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16) !important; padding: 20px !important;
+}
+html body .server-dialog h2 { font-size: 20px !important; font-weight: 600 !important; }
+html body .server-dialog-head p,
+html body .server-dialog-note { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .server-dialog-close {
+  width: 36px !important; height: 36px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .server-dialog-form label {
+  font-size: 13px !important; font-weight: 500 !important; color: var(--nova-text) !important;
+}
+html body .server-dialog-form input,
+html body .server-dialog-form select,
+html body .server-dialog-form textarea {
+  min-height: 52px !important; border: 0 !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  padding: 0 16px !important; font-size: 16px !important;
+}
+html body .server-dialog-form textarea { padding: 14px 16px !important; }
+html body .server-password-toggle {
+  border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-secondary) !important;
+  font-size: 13px !important; font-weight: 600 !important; min-height: 36px !important; padding: 0 14px !important;
+}
+html body .server-dialog-cancel,
+html body .server-dialog-submit {
+  min-height: 48px !important; border: 0 !important; border-radius: 999px !important;
+  font-size: 15px !important; font-weight: 600 !important; padding: 0 20px !important;
+}
+html body .server-dialog-cancel { background: var(--nova-surface) !important; color: var(--nova-text) !important; }
+html body .server-dialog-submit { background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important; }
+html body .server-dialog-error {
+  border-radius: 16px !important; background: var(--nova-error-bg) !important; color: var(--nova-red) !important;
+}
+
+/* Terminal page: workspace bar, tabs, keypad, files, VM settings */
+html body .server-workspace-bar {
+  background: var(--nova-bg) !important; border: 0 !important; box-shadow: none !important;
+}
+html body .server-workspace-identity {
+  border: 0 !important; background: transparent !important; color: var(--nova-text) !important;
+}
+html body .server-workspace-identity strong { font-size: 15px !important; font-weight: 600 !important; }
+html body .server-workspace-subtitle { color: var(--nova-secondary) !important; font-size: 12px !important; }
+html body .server-workspace-status-dot { background: var(--nova-green-bright) !important; }
+html body .server-workspace-tabs {
+  display: flex !important; gap: 4px !important; padding: 4px !important;
+  border: 0 !important; border-radius: 999px !important; background: var(--nova-surface) !important;
+}
+html body .server-workspace-tab {
+  min-height: 36px !important; padding: 0 16px !important; border: 0 !important;
+  border-radius: 999px !important; background: transparent !important;
+  color: var(--nova-secondary) !important; font-size: 13px !important; font-weight: 500 !important;
+}
+html body .server-workspace-tab.active {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+  font-weight: 600 !important;
+}
+html body .server-workspace-tab.active::after { display: none !important; }
+html body #terminal {
+  border: 1px solid var(--nova-border) !important; border-radius: 20px !important;
+  background: #0b0b0b !important; overflow: hidden !important;
+}
+html body .terminal-keypad { gap: 8px !important; background: transparent !important; }
+html body .terminal-keypad button {
+  min-height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  font-size: 13px !important; font-weight: 500 !important; padding: 0 16px !important;
+}
+html body .terminal-keypad button:active {
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+}
+html body .server-files-panel,
+html body .vm-settings-panel {
+  border: 1px solid var(--nova-border) !important; border-radius: 20px !important;
+  background: var(--nova-bg) !important; color: var(--nova-text) !important;
+  box-shadow: none !important; padding: 16px !important;
+}
+html body .files-icon-button {
+  width: 40px !important; height: 40px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+}
+html body .files-upload-button {
+  min-height: 40px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+  font-size: 14px !important; font-weight: 600 !important; padding: 0 16px !important;
+}
+html body .files-path-row input {
+  height: 44px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important; padding: 0 16px !important;
+}
+html body .files-go {
+  min-height: 44px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  font-weight: 600 !important; padding: 0 18px !important;
+}
+html body .server-file-row,
+html body .server-files-list > * {
+  min-height: 52px !important; border: 0 !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--nova-text) !important;
+}
+html body .server-files-status { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .files-progress-track { border-radius: 999px !important; background: var(--nova-surface) !important; }
+html body #filesProgressBar { background: var(--nova-green) !important; border-radius: 999px !important; }
+html body .files-drop { border: 1px dashed var(--nova-border-strong) !important; border-radius: 20px !important; }
+html body .server-file-preview {
+  border: 1px solid var(--nova-border) !important; border-radius: 16px !important;
+  background: var(--nova-surface) !important;
+}
+html body .vm-settings-heading,
+html body .vm-section-heading { font-size: 16px !important; font-weight: 600 !important; color: var(--nova-text) !important; }
+html body .vm-section-help,
+html body .vm-note,
+html body .vm-updated { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .vm-list,
+html body .vm-data-rows,
+html body .vm-stats {
+  border: 0 !important; border-radius: 20px !important; background: var(--nova-surface) !important;
+}
+html body .vm-stat-track { border-radius: 999px !important; background: var(--nova-border) !important; }
+html body .vm-stat-fill { background: var(--nova-green) !important; border-radius: 999px !important; }
+html body .vm-soft-button,
+html body .vm-icon-button {
+  border: 0 !important; border-radius: 999px !important;
+  background: var(--nova-surface) !important; color: var(--nova-text) !important;
+  min-height: 40px !important; font-weight: 600 !important;
+}
+html body .vm-danger-button,
+html body .vm-text-button.vm-danger { color: var(--nova-red) !important; }
+html body .vm-dialog {
+  border: 1px solid var(--nova-border) !important; border-radius: 24px !important;
+  background: var(--nova-elevated) !important; color: var(--nova-text) !important;
+}
+
+/* Access page: Nova settings screen */
+html body .access-page { padding-left: 20px !important; padding-right: 20px !important; }
+html body .page-heading h1 { font-size: 22px !important; font-weight: 600 !important; }
+html body .access-page .panel {
+  border: 0 !important; border-radius: 20px !important;
+  background: var(--nova-surface) !important; box-shadow: none !important; padding: 8px 20px !important;
+}
+html body .access-page .panel-header { padding: 16px 0 8px !important; border: 0 !important; }
+html body .access-page .panel-header h2 { font-size: 16px !important; font-weight: 600 !important; }
+html body .access-row {
+  min-height: 56px !important; padding: 14px 0 !important;
+  border-bottom: 1px solid var(--nova-border) !important;
+}
+html body .access-row h3 { font-size: 15px !important; font-weight: 500 !important; color: var(--nova-text) !important; }
+html body .access-row p { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .access-value { color: var(--nova-secondary) !important; font-size: 13px !important; }
+html body .access-note { color: var(--nova-tertiary) !important; font-size: 12px !important; padding: 14px 0 !important; }
+html body .access-actions .button-primary {
+  min-height: 48px !important; border-radius: 999px !important;
+  background: var(--nova-primary-fill) !important; color: var(--nova-primary-text) !important;
+  font-size: 15px !important; font-weight: 600 !important; padding: 0 22px !important;
+}
+html body .top-actions .button-quiet { color: var(--nova-red) !important; background: transparent !important; }
+
+/* Phone: sheets meet the bottom edge, drawer is Nova-width */
+@media (max-width: 820px) {
+  html body .home-sidebar {
+    width: min(84vw, 340px) !important; border-radius: 0 24px 24px 0 !important;
+    top: 0 !important; bottom: 0 !important; left: 0 !important;
+  }
+  html body .home-profile-menu,
+  html body .home-add-menu,
+  html body .home-model-menu,
+  html body .server-dialog {
+    border-radius: 28px 28px 0 0 !important;
+  }
+  html body .home-composer { left: 16px !important; right: 16px !important; }
+  html body .home-empty-shortcuts {
+    display: grid !important; grid-template-columns: 1fr 1fr !important;
+  }
+  html body .home-empty-shortcut { min-height: 92px !important; align-items: flex-start !important; }
+}
