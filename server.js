@@ -336,7 +336,7 @@ const loginPage = (message = "") => {
   return [
     '<!doctype html>',
     '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">',
-    '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0b0b">',
+    '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#101010">',
     '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">',
     '<link rel="manifest" href="/manifest.webmanifest">',
     '<meta name="mobile-web-app-capable" content="yes">',
@@ -345,7 +345,7 @@ const loginPage = (message = "") => {
     '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
     '<meta name="apple-mobile-web-app-title" content="Airshell">',
     '<link rel="stylesheet" href="/assets/mobile-pwa.css?v=1">',
-    '<link rel="stylesheet" href="/assets/nova-theme.css?v=3">',
+    '<link rel="stylesheet" href="/assets/arlen-theme.css?v=1">',
     '<script src="/assets/pwa.js?v=1" defer></script>',
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">',

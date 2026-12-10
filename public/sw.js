@@ -1,12 +1,12 @@
 "use strict";
 
 // Bump this whenever the app shell changes so installed PWAs fetch current styles.
-const CACHE_NAME = "airshell-static-v20";
+const CACHE_NAME = "airshell-static-v21";
 const STATIC_ASSETS = [
   "/assets/app.css",
   "/assets/app.js",
   "/assets/mobile-pwa.css?v=1",
-  "/assets/nova-theme.css?v=3",
+  "/assets/arlen-theme.css?v=1",
   "/assets/pwa.js?v=1",
   "/assets/home.js?v=native-12",
   "/assets/home-reference.css?v=13",

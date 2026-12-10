@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010"><title>Arlen components · Airshell</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/arlen-theme.css?v=1">
+<style>
+ body{margin:0;padding:20px 16px 48px}
+ .pv-h{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.6px;margin:8px 0 4px}
+ .pv-sub{color:var(--arlen-secondary);font-size:14px;margin:0 0 24px}
+ .pv-sec{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.35px;margin:32px 0 12px}
+ .pv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+ .pv-card{border:1px solid var(--arlen-border);border-radius:24px;background:var(--arlen-surface);padding:16px;margin:8px 0}
+ .pv-label{font-size:12px;line-height:22px;font-weight:500;display:block;margin:12px 0 4px}
+ .pv-input{width:100%;box-sizing:border-box}
+ .pv-list{border:1px solid var(--arlen-border);border-radius:24px;background:var(--arlen-surface);padding:8px 16px}
+ .pv-item{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--arlen-border)}
+ .pv-item:last-child{border-bottom:0}
+ .pv-tile{width:36px;height:36px;flex:0 0 36px;border:1px solid var(--arlen-border);border-radius:12px;background:var(--arlen-muted);display:grid;place-items:center}
+ .pv-grow{flex:1;min-width:0}.pv-name{font-size:16px;font-weight:500}.pv-meta{font-size:12px;color:var(--arlen-secondary)}
+ .pv-chip{min-height:32px;padding:0 14px;border-radius:9999px;border:1px solid var(--arlen-border);background:var(--arlen-surface);color:var(--arlen-text);font-size:14px;font-weight:500}
+ .pv-chip.on{background:var(--arlen-primary);color:var(--arlen-primary-text);border-color:transparent;font-weight:600}
+ .pv-seg{display:flex;gap:4px;padding:4px;border:1px solid var(--arlen-border);border-radius:9999px;background:var(--arlen-muted)}
+ .pv-seg button{flex:1;min-height:36px;border:0;border-radius:9999px;background:transparent;color:var(--arlen-secondary);font-size:14px;font-weight:500}
+ .pv-seg button.on{background:var(--arlen-primary);color:var(--arlen-primary-text);font-weight:600}
+ .pv-bubble{max-width:75%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:24px;margin:8px 0}
+ .pv-user{margin-left:auto;background:var(--arlen-primary);color:var(--arlen-primary-text)}
+ .pv-ai{background:var(--arlen-muted);color:var(--arlen-text)}
+ .pv-progress{height:8px;border-radius:9999px;background:var(--arlen-muted);overflow:hidden}
+ .pv-progress i{display:block;height:100%;width:64%;background:var(--arlen-primary);border-radius:9999px}
+ .pv-sheet{border:1px solid var(--arlen-border);border-radius:32px 32px 0 0;background:var(--arlen-surface);padding:12px 20px 24px;margin:8px -16px -48px}
+ .pv-handle{width:36px;height:5px;border-radius:9999px;background:var(--arlen-border-strong);margin:0 auto 16px}
+ .pv-term{border:1px solid var(--arlen-border);border-radius:24px;background:#101010;color:#f5f5f5;padding:16px;font-family:ui-monospace,monospace;font-size:13px;line-height:20px}
+ .pv-key{min-height:40px;padding:0 16px;border:1px solid var(--arlen-border);border-radius:9999px;background:var(--arlen-surface);color:var(--arlen-text);font-size:13px;font-weight:500}
+ .pv-switch{width:52px;height:32px;border-radius:9999px;background:var(--arlen-primary);position:relative;border:0}
+ .pv-switch i{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:var(--arlen-primary-text)}
+ .pv-switch.off{background:var(--arlen-muted);border:1px solid var(--arlen-border)}
+ .pv-switch.off i{right:auto;left:3px;background:var(--arlen-surface)}
+</style></head>
+<body class="airshell-home">
+<h1 class="pv-h">Arlen components</h1><p class="pv-sub">Airshell · Design System 2.1 preview</p>
+
+<h2 class="pv-sec">Buttons</h2>
+<div class="pv-row"><button class="button button-primary">Solid</button><button class="button button-quiet">Outline</button><button class="button" style="background:transparent;border:0;color:var(--arlen-text)">Ghost</button></div>
+<div class="pv-row"><button class="button button-primary" disabled>Disabled</button><button class="button" style="background:var(--arlen-surface);border:1px solid var(--arlen-border);color:var(--arlen-danger)">Delete</button></div>
+
+<h2 class="pv-sec">Inputs</h2>
+<label class="pv-label">Search</label><input class="pv-input" type="search" placeholder="Search servers">
+<label class="pv-label">Terminal password</label><input class="pv-input" type="password" placeholder="Password">
+<label class="pv-label">Connection type</label><select class="pv-input"><option>SSH · private key</option><option>SSH · password</option></select>
+<label class="pv-label">SSH private key</label><textarea class="pv-input" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+<div class="pv-row"><input type="checkbox" checked><span>Remember this browser</span><input type="radio" checked><span>Standard</span></div>
+<div class="pv-row"><span class="pv-grow">Notifications</span><button class="pv-switch" aria-label="On"><i></i></button></div>
+<div class="pv-row"><span class="pv-grow">Auto reconnect</span><button class="pv-switch off" aria-label="Off"><i></i></button></div>
+
+<h2 class="pv-sec">Chips &amp; segmented</h2>
+<div class="pv-row"><button class="pv-chip on">Review</button><button class="pv-chip">Activity</button><button class="pv-chip">Files</button><span class="pill">Pro</span><span class="pill">Online</span></div>
+<div class="pv-seg"><button class="on">Terminal</button><button>Files</button><button>Settings</button></div>
+
+<h2 class="pv-sec">Cards &amp; list</h2>
+<div class="pv-card"><div class="pv-meta">Revenue per account</div><div style="font-size:20px;font-weight:600">€76.4 <span class="pill">+1.9%</span></div></div>
+<div class="pv-list">
+ <div class="pv-item"><span class="pv-tile">▣</span><span class="pv-grow"><span class="pv-name">Production VM</span><div class="pv-meta">ubuntu@203.0.113.10</div></span><span class="status-dot" style="width:8px;height:8px;border-radius:50%"></span></div>
+ <div class="pv-item"><span class="pv-tile">▤</span><span class="pv-grow"><span class="pv-name">server.log</span><div class="pv-meta">2.4 MB · just now</div></span><span class="pv-meta">›</span></div>
+ <div class="pv-item"><span class="pv-tile">⚙</span><span class="pv-grow"><span class="pv-name">Access &amp; security</span><div class="pv-meta">Password gate on</div></span><span class="pv-meta">›</span></div>
+</div>
+
+<h2 class="pv-sec">Chat &amp; composer</h2>
+<div class="pv-bubble pv-ai">Server is healthy. CPU at 23%.</div>
+<div class="pv-bubble pv-user">Check server health</div>
+<form class="home-composer" style="position:relative;left:auto;right:auto;bottom:auto;margin:12px 0">
+ <button class="composer-icon composer-add" type="button">+</button>
+ <textarea rows="1" placeholder="Ask anything" style="min-height:0"></textarea>
+ <button class="composer-send ready" type="button">↑</button>
+</form>
+
+<h2 class="pv-sec">Terminal &amp; progress</h2>
+<div class="pv-term">$ uptime<br>up 42 days, load average: 0.23</div>
+<div class="pv-row"><button class="pv-key">Ctrl+C</button><button class="pv-key">Tab</button><button class="pv-key">Esc</button><button class="pv-key">Enter ↵</button></div>
+<div class="pv-progress"><i></i></div><p class="pv-meta">Uploading · 64%</p>
+
+<h2 class="pv-sec">Dialog actions</h2>
+<div class="pv-card"><div style="font-size:20px;font-weight:600">Add a server</div>
+<p style="color:var(--arlen-secondary);font-size:13px">Connect an SSH host or link a temporary VM.</p>
+<div class="pv-row" style="justify-content:flex-end"><button class="server-dialog-cancel">Cancel</button><button class="server-dialog-submit">Test and add server</button></div></div>
+
+<h2 class="pv-sec">Bottom sheet</h2>
+<div class="pv-sheet"><div class="pv-handle"></div>
+<div class="pv-item"><span class="pv-tile">◉</span><span class="pv-grow"><span class="pv-name">My account</span><div class="pv-meta">Settings &amp; preferences</div></span></div>
+<div class="pv-item"><span class="pv-grow pv-name">Profile</span></div>
+<div class="pv-item"><span class="pv-grow pv-name">Settings</span></div>
+<div class="pv-item"><span class="pv-grow pv-name" style="color:var(--arlen-danger)">Sign out</span></div>
+</div>
+</body></html>

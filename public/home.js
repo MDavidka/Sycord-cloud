@@ -523,7 +523,7 @@
     document.body.classList.toggle("airshell-light-theme", !isDark);
     document.body.style.colorScheme = isDark ? "dark" : "light";
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = isDark ? "#0b0b0b" : "#ffffff";
+    if (themeColor) themeColor.content = isDark ? "#101010" : "#ffffff";
     const colorScheme = document.querySelector('meta[name="color-scheme"]');
     if (colorScheme) colorScheme.content = isDark ? "dark" : "light";
     if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
